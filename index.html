@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fina Doçura</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body onload="mostrarCategoria('bolos')">
+
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div class="logo-area">
+      <img src="img/logo.png" alt="Logo Fina Doçura" />
+    </div>
+    <div class="card">
+      <div class="loader">
+        <p>Bem vindo</p>
+        <div class="words">
+          <span class="word"></span>
+          <span class="word">ao</span>
+          <span class="word">Fina</span>
+          <span class="word">Doçura</span>
+          <span class="word"></span>
+        </div>
+      </div>
+    </div>
+      <a href="https://www.instagram.com/finadocuracg/" target="_blank" class="instagram-float" aria-label="Instagram">
+    <button class="Btn">
+      <span class="svgContainer">
+        <svg fill="white" class="svgIcon" viewBox="0 0 448 512" height="1.5em" xmlns="http://www.w3.org/2000/svg">
+          <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path>
+        </svg>
+      </span>
+      <span class="BG"></span>
+    </button>
+  </a>
+  </header>
+
+  <!-- Menu Categorias -->
+  <div class="menu-categorias menu-superior">
+    <button onclick="mostrarCategoria('bolos')">Bolos</button>
+    <button onclick="mostrarCategoria('doces')">Doces Personalizados</button>
+    <button onclick="mostrarCategoria('brigadeiros')">Brigadeiros</button>
+    <button onclick="mostrarCategoria('tortas')">Tortas</button>
+  </div>
+  <div class="menu-categorias menu-inferior">
+    <button onclick="mostrarCategoria('pedido')">Fazer Pedido</button>
+  </div>
+
+  <!-- Categorias -->
+  <div id="bolos" class="categoria-aba">
+    <div class="galeria-imagens">
+      <img src="img/bolo1.png" alt="Bolo de casamento" />
+      <img src="img/bolo2.png" alt="Bolo tradicional" />
+    </div>
+  </div>
+  <div id="doces" class="categoria-aba">
+    <div class="galeria-imagens">
+      <img src="img/doce.png" alt="Doce personalizado" />
+      <img src="img/doce1.png" alt="Doce personalizado" />
+    </div>
+  </div>
+  <div id="brigadeiros" class="categoria-aba">
+    <div class="galeria-imagens">
+      <img src="img/brigadeiro.png" alt="Brigadeiro tradicional" />
+    </div>
+  </div>
+  <div id="tortas" class="categoria-aba">
+    <div class="galeria-imagens">
+      <img src="img/torta.png" alt="Torta deliciosa" />
+    </div>
+  </div>
+
+ <!-- ... seu código HTML antes ... -->
+
+<!-- Formulário de Pedido -->
+<div id="pedido" class="categoria-aba">
+  <form class="form-pedido" id="form-pedido" onsubmit="enviarPedidoGeral(event)">
+    <div id="itens-pedido">
+      <div class="item-pedido">
+        <div class="campo-nome">
+          <label for="nome-cliente">Nome:</label>
+          <input type="text" id="nome-cliente" name="nome-cliente" placeholder="Seu nome" required />
+        </div>
+
+        <label>Categoria:</label>
+        <select name="categoria" required onchange="atualizarCampos(this)">
+          <option value="">Selecione...</option>
+          <option value="Bolo">Bolo</option>
+          <option value="Torta">Torta</option>
+          <option value="Doces Personalizados">Doces Personalizados</option>
+          <option value="Brigadeiro">Brigadeiros</option>
+        </select>
+
+        <!-- Campos que só aparecem se categoria for Bolo ou Torta -->
+        <div class="grupo-campos campos-bolo-doces-torta" style="display:none;">
+          <div class="campo-observacoes" style="display: none;">
+          <label>Fatias:</label>
+          <input type="number" name="quantidade" min="1" />
+
+          <label>Massa:</label>
+          <select name="massa">
+            <option value="">Selecione...</option>
+            <option value="Mista">Mista</option> 
+            <option value="Branca">Branca</option>
+            <option value="Chocolate">Chocolate</option>
+            <option value="Cookie">Cookie</option>
+          </select>
+
+          <label>Cobertura:</label>
+          <select name="cobertura">
+            <option value="">Selecione...</option>
+            <option value="Chantininho">Chantininho</option>
+            <option value="Ganache">Ganache</option>
+            <option value="Pasta americana">Pasta americana</option>
+            <option value="Mármor">Mármor</option>
+          </select>
+
+          <label>Recheio 1:</label>
+          <select name="recheio">
+            <option value="">Selecione...</option>
+            <option value="Doce de leite">Doce de leite</option>
+            <option value="Crocante">Crocante</option>
+            <option value="Morango">Morango</option>
+            <option value="Ameixa">Ameixa</option>
+            <option value="Abacaxi">Abacaxi</option>
+            <option value="Maracujá">Maracujá</option>
+            <option value="Brigadeiro branco">Brigadeiro branco</option>
+            <option value="Beijinho">Beijinho</option>
+            <option value="Brigadeiro">Brigadeiro</option>
+          </select>
+
+          <label>Segundo Recheio (opcional):</label>
+<select name="recheio2">
+  <option value="">Selecione...</option>
+  <option value="Doce de leite">Doce de leite</option>
+  <option value="Crocante">Crocante</option>
+  <option value="Morango">Morango</option>
+  <option value="Ameixa">Ameixa</option>
+  <option value="Abacaxi">Abacaxi</option>
+  <option value="Maracujá">Maracujá</option>
+  <option value="Brigadeiro branco">Brigadeiro branco</option>
+  <option value="Beijinho">Beijinho</option>
+  <option value="Brigadeiro">Brigadeiro</option>
+</select>
+
+          <label>Foto(s) de Referência:</label>
+          <input type="file" class="input-imagem" accept="image/*" multiple />
+          <div class="preview-container" style="display:none; margin-top:10px; gap:10px; flex-wrap:wrap; align-items:center;"></div>
+        </div>
+         <label for="observacoes">Observações:</label>
+          <textarea name="observacoes" placeholder="Observações sobre seu pedido"></textarea>
+        </div>
+
+        <!-- Campos que só aparecem se categoria for Doces Personalizados -->
+        <div class="grupo-campos campos-doces" style="display:none;">
+          <label>Quantidade de Doces:</label>
+          <input type="number" name="quantidade-doces" min="1" />
+
+          <label>Foto(s) de Referência:</label>
+          <input type="file" class="input-imagem" accept="image/*" multiple />
+          <div class="preview-container" style="display:none; margin-top:10px; gap:10px; flex-wrap:wrap; align-items:center;"></div>
+        </div>
+     
+
+      </div>
+    </div>
+
+    <div class="botoes-acoes">
+      <button type="button" onclick="adicionarItem()">+ Adicionar outro pedido</button>
+      <button type="button" onclick="removerUltimoItem()">- Remover último pedido</button>
+      <button type="submit">Finalizar Pedido</button>
+    </div>
+      <div id="loader" class="three-body" style="display: none;">
+    <div class="three-body__dot"></div>
+    <div class="three-body__dot"></div>
+    <div class="three-body__dot"></div>
+  </div>
+</body>
+  </form>
+</div>
+
+<script>
+  function mostrarCategoria(id) {
+    document.querySelectorAll(".categoria-aba").forEach(cat => {
+      cat.classList.toggle("ativo", cat.id === id);
+    });
+    document.querySelectorAll(".menu-categorias button").forEach(btn => btn.classList.remove("ativo"));
+    document.querySelector(`.menu-categorias button[onclick="mostrarCategoria('${id}')"]`)?.classList.add("ativo");
+  }
+
+function atualizarCampos(select) {
+  const item = select.closest(".item-pedido");
+
+  // Esconde todos os grupos de campos
+  item.querySelectorAll(".grupo-campos").forEach(c => c.style.display = "none");
+
+  // Exibe os campos de acordo com a categoria
+  if (select.value === "Bolo" || select.value === "Torta") {
+    item.querySelector(".campos-bolo-doces-torta").style.display = "block";
+  } else if (select.value === "Doces Personalizados") {
+    item.querySelector(".campos-doces").style.display = "block";
+  }
+
+  // Exibe campo de observação para todas as categorias (exceto "" vazio)
+  const campoObs = item.querySelector(".campo-observacoes");
+  if (select.value !== "") {
+    campoObs.style.display = "block";
+  } else {
+    campoObs.style.display = "none";
+  }
+}
+
+
+  const arquivosSelecionadosPorItem = new WeakMap();
+
+  function adicionarArquivos(item, novosArquivos) {
+    if (!arquivosSelecionadosPorItem.has(item)) arquivosSelecionadosPorItem.set(item, []);
+    const arquivosAtuais = arquivosSelecionadosPorItem.get(item);
+    novosArquivos.forEach(novoArquivo => {
+      const repetido = arquivosAtuais.some(a => a.name === novoArquivo.name && a.size === novoArquivo.size);
+      if (!repetido) arquivosAtuais.push(novoArquivo);
+    });
+  }
+
+  function atualizarPreview(item) {
+    const preview = item.querySelector(".preview-container");
+    preview.innerHTML = "";
+    const arquivos = arquivosSelecionadosPorItem.get(item) || [];
+    if (arquivos.length === 0) { 
+      preview.style.display = "none"; 
+      return; 
+    }
+    preview.style.display = "flex";
+    arquivos.forEach(arquivo => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        img.style.width = "80px";
+        img.style.height = "80px";
+        img.style.objectFit = "cover";
+        img.style.borderRadius = "5px";
+        img.style.marginRight = "5px";
+        preview.appendChild(img);
+      };
+      reader.readAsDataURL(arquivo);
+    });
+  }
+
+  function onInputImagemChange(e) {
+    const input = e.target;
+    const item = input.closest(".item-pedido");
+    const novosArquivos = Array.from(input.files);
+    adicionarArquivos(item, novosArquivos);
+    input.value = "";
+    atualizarPreview(item);
+  }
+
+  function adicionarEventosImagens(scope = document) {
+    scope.querySelectorAll(".input-imagem").forEach(input => {
+      input.removeEventListener("change", onInputImagemChange);
+      input.addEventListener("change", onInputImagemChange);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    adicionarEventosImagens();
+  });
+
+function adicionarItem() {
+  const container = document.getElementById("itens-pedido");
+  const primeiro = container.querySelector(".item-pedido");
+  const novo = primeiro.cloneNode(true);
+
+  // Remove campo de nome do novo item
+  const campoNome = novo.querySelector('.campo-nome');
+  if (campoNome) campoNome.remove();
+
+  // Limpa valores dos campos
+  novo.querySelectorAll("input, textarea, select").forEach(el => {
+    if (el.type === "file") {
+      el.value = "";
+    } else {
+      el.value = "";
+    }
+  });
+
+  // Remove imagens e previews antigos
+  arquivosSelecionadosPorItem.delete(novo);
+  novo.querySelectorAll(".preview-container").forEach(pc => {
+    pc.innerHTML = "";
+    pc.style.display = "none";
+  });
+
+  // Esconde campos dinâmicos
+  novo.querySelectorAll(".grupo-campos").forEach(c => c.style.display = "none");
+
+  // Adiciona novo item e eventos
+  container.appendChild(novo);
+  adicionarEventosImagens(novo);
+}
+
+
+  function removerUltimoItem() {
+    const container = document.getElementById("itens-pedido");
+    const itens = container.querySelectorAll(".item-pedido");
+    if (itens.length > 1) itens[itens.length - 1].remove();
+    else alert("Deve ter pelo menos um item.");
+  }
+
+ async function enviarPedidoGeral(event) {
+  event.preventDefault();
+  const loader = document.getElementById("loader");
+  loader.style.display = "inline-block";
+
+  // Pega nome só do primeiro pedido
+  const nomeClienteInput = document.querySelector('#itens-pedido .item-pedido:first-child input[name="nome-cliente"]');
+  const nomeCliente = nomeClienteInput ? nomeClienteInput.value.trim() : '';
+
+  let mensagem = nomeCliente ? `*Cliente:* ${nomeCliente}\n\n` : "";
+  mensagem += "*🍰 Pedido Fina Doçura 🍰*\n\n";
+
+  async function uploadImagens(files) {
+    const urls = [];
+    for (const file of files) {
+      const fd = new FormData();
+      fd.append("image", file);
+      try {
+        const res = await fetch("https://api.imgbb.com/1/upload?key=4322292658819cfc504552c1162e3396", {
+          method: "POST",
+          body: fd
+        });
+        const data = await res.json();
+        if (data.success) urls.push(data.data.url);
+      } catch (err) {
+        console.warn("Erro ao enviar imagem:", err);
+      }
+    }
+    return urls;
+  }
+
+  const itens = document.querySelectorAll(".item-pedido");
+  for (let i = 0; i < itens.length; i++) {
+    const item = itens[i];
+    const categoria = item.querySelector('select[name="categoria"]').value;
+    mensagem += `*Pedido ${i + 1}*\nCategoria: ${categoria}\n`;
+
+    if (categoria === "Bolo" || categoria === "Torta") {
+      const fatias = item.querySelector('input[name="quantidade"]')?.value;
+      const massa = item.querySelector('select[name="massa"]')?.value;
+      const cobertura = item.querySelector('select[name="cobertura"]')?.value;
+      const recheio1 = item.querySelector('select[name="recheio"]')?.value;
+      const recheio2 = item.querySelector('select[name="recheio2"]')?.value;
+
+      if (fatias) mensagem += `Fatias: ${fatias}\n`;
+      if (massa) mensagem += `Massa: ${massa}\n`;
+      if (cobertura) mensagem += `Cobertura: ${cobertura}\n`;
+      if (recheio1) mensagem += `Recheio 1: ${recheio1}\n`;
+      if (recheio2) mensagem += `Recheio 2: ${recheio2}\n`;
+    }
+
+    if (categoria === "Doces Personalizados") {
+      const qtdDoces = item.querySelector('input[name="quantidade-doces"]')?.value;
+      if (qtdDoces) mensagem += `Quantidade de Doces: ${qtdDoces}\n`;
+    }
+
+    // Observações
+    const obs = item.querySelector('textarea[name="observacoes"]')?.value.trim();
+    if (obs) mensagem += `Observações: ${obs}\n`;
+
+    // Upload de imagens
+    const arquivos = arquivosSelecionadosPorItem.get(item) || [];
+    if (arquivos.length > 0) {
+      const urls = await uploadImagens(arquivos);
+      urls.forEach((url, idx) => mensagem += `Foto ${idx + 1}: ${url}\n`);
+    }
+
+    mensagem += "\n------------------------\n\n";
+  }
+
+  const numero = "558386008407";
+  const link = `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(mensagem)}`;
+
+  setTimeout(() => {
+    loader.style.display = "none";
+    window.open(link, "_blank");
+  }, 1000);
+}
+
+</script>
+
+
+
